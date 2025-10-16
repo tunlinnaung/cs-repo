@@ -1,0 +1,6 @@
+@DaiichiLifeAPI_HostAddress = http://localhost:5028
+
+GET {{DaiichiLifeAPI_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

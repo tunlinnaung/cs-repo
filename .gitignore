@@ -1,27 +1,54 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# React Native / Expo
+mobile/node_modules/
+mobile/.expo/
+mobile/.expo-shared/
+mobile/dist/
+mobile/npm-debug.*
+mobile/*.jks
+mobile/*.p8
+mobile/*.p12
+mobile/*.key
+mobile/*.mobileprovision
+mobile/*.orig.*
+mobile/web-build/
 
-# dependencies
-/node_modules
+# .NET Core
+backend/DaiichiLifeAPI/bin/
+backend/DaiichiLifeAPI/obj/
+backend/DaiichiLifeAPI/*.user
+backend/DaiichiLifeAPI/*.suo
+backend/DaiichiLifeAPI/.vs/
 
-# next.js
-/.next/
-/out/
+# Database
+*.mdf
+*.ldf
 
-# production
-/build
+# Environment variables
+.env
+.env.local
+.env.*.local
 
-# debug
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
-.pnpm-debug.log*
 
-# env files
-.env*
+# Next.js (old web app - keeping for reference)
+.next/
+out/
+build/
 
-# vercel
+# Misc
+*.pem
 .vercel
-
-# typescript
-*.tsbuildinfo
-next-env.d.ts

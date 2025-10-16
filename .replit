@@ -1,4 +1,4 @@
-modules = ["nodejs-20", "web"]
+modules = ["nodejs-20", "web", "dotnet-8.0"]
 
 [nix]
 channel = "stable-25_05"
@@ -33,10 +33,6 @@ outputType = "webview"
 [[ports]]
 localPort = 5000
 externalPort = 80
-
-[[ports]]
-localPort = 46315
-externalPort = 3000
 
 [deployment]
 deploymentTarget = "autoscale"
