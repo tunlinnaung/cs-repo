@@ -15,8 +15,7 @@ namespace DaiichiLifeAPI.Models
         public string ClaimNumber { get; set; } = string.Empty;
         
         [Required]
-        [MaxLength(100)]
-        public string Type { get; set; } = string.Empty;
+        public int ClaimTypeId { get; set; }
         
         public decimal Amount { get; set; }
         
@@ -34,5 +33,6 @@ namespace DaiichiLifeAPI.Models
         public DateTime UpdatedAt { get; set; } = DateTime.UtcNow;
         
         public virtual Policy Policy { get; set; } = null!;
+        public virtual ClaimType ClaimType { get; set; } = null!;
     }
 }

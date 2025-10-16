@@ -23,13 +23,13 @@ BEGIN
 
     PRINT 'Sample policies created!';
 
-    -- Insert Sample Claims
-    INSERT INTO Claims (Id, PolicyId, ClaimNumber, Type, Amount, Status, SubmittedDate, Description, CreatedAt, UpdatedAt)
+    -- Insert Sample Claims (using ClaimTypeId foreign key)
+    INSERT INTO Claims (Id, PolicyId, ClaimNumber, ClaimTypeId, Amount, Status, SubmittedDate, Description, CreatedAt, UpdatedAt)
     VALUES 
-        (NEWID(), @Policy1Id, 'CLM-2025-001', 'Medical', 5000000, 'Approved', DATEADD(DAY, -30, GETUTCDATE()), 'Hospital treatment for illness', GETUTCDATE(), GETUTCDATE()),
-        (NEWID(), @Policy2Id, 'CLM-2025-002', 'Accident', 3500000, 'Processing', DATEADD(DAY, -15, GETUTCDATE()), 'Accident injury claim', GETUTCDATE(), GETUTCDATE());
+        (NEWID(), @Policy1Id, 'CLM-2025-001', 1, 5000000, 'Approved', DATEADD(DAY, -30, GETUTCDATE()), 'Hospital treatment for illness', GETUTCDATE(), GETUTCDATE()),
+        (NEWID(), @Policy2Id, 'CLM-2025-002', 2, 3500000, 'Processing', DATEADD(DAY, -15, GETUTCDATE()), 'Accident injury claim', GETUTCDATE(), GETUTCDATE());
 
-    PRINT 'Sample claims created!';
+    PRINT 'Sample claims created with proper ClaimType references!';
 
     -- Insert Sample Payments
     INSERT INTO Payments (Id, PolicyId, Amount, Status, Method, Date, Description, CreatedAt)

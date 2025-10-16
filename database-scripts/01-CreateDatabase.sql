@@ -47,7 +47,7 @@ BEGIN
 END
 GO
 
--- Create ClaimTypes Table (Configuration/Reference Data)
+-- Create ClaimTypes Table (Configuration/Reference Data) - MUST BE CREATED BEFORE Claims
 IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'ClaimTypes')
 BEGIN
     CREATE TABLE ClaimTypes (
@@ -60,25 +60,27 @@ BEGIN
 END
 GO
 
--- Create Claims Table
+-- Create Claims Table (AFTER ClaimTypes)
 IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'Claims')
 BEGIN
     CREATE TABLE Claims (
         Id UNIQUEIDENTIFIER PRIMARY KEY DEFAULT NEWID(),
         PolicyId UNIQUEIDENTIFIER NOT NULL,
         ClaimNumber NVARCHAR(50) NOT NULL UNIQUE,
-        Type NVARCHAR(100) NOT NULL,
+        ClaimTypeId INT NOT NULL,
         Amount DECIMAL(18, 2) NOT NULL,
         Status NVARCHAR(20) NOT NULL DEFAULT 'Pending',
         SubmittedDate DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
         Description NVARCHAR(500) NOT NULL,
         CreatedAt DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
         UpdatedAt DATETIME2 NOT NULL DEFAULT GETUTCDATE(),
-        CONSTRAINT FK_Claims_Policies FOREIGN KEY (PolicyId) REFERENCES Policies(Id)
+        CONSTRAINT FK_Claims_Policies FOREIGN KEY (PolicyId) REFERENCES Policies(Id),
+        CONSTRAINT FK_Claims_ClaimTypes FOREIGN KEY (ClaimTypeId) REFERENCES ClaimTypes(Id)
     );
 
     CREATE INDEX IX_Claims_ClaimNumber ON Claims(ClaimNumber);
     CREATE INDEX IX_Claims_PolicyId ON Claims(PolicyId);
+    CREATE INDEX IX_Claims_ClaimTypeId ON Claims(ClaimTypeId);
     CREATE INDEX IX_Claims_Status ON Claims(Status);
 END
 GO
@@ -104,4 +106,4 @@ BEGIN
 END
 GO
 
-PRINT 'Database schema created successfully!';
+PRINT 'Database schema created successfully with proper foreign key relationships!';

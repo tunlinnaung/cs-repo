@@ -38,6 +38,11 @@ namespace DaiichiLifeAPI.Data
                     .WithMany(p => p.Claims)
                     .HasForeignKey(e => e.PolicyId)
                     .OnDelete(DeleteBehavior.Restrict);
+                    
+                entity.HasOne(e => e.ClaimType)
+                    .WithMany()
+                    .HasForeignKey(e => e.ClaimTypeId)
+                    .OnDelete(DeleteBehavior.Restrict);
             });
 
             // Configure Payment entity
