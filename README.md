@@ -174,6 +174,38 @@ Update in `backend/DaiichiLifeAPI/appsettings.json`:
 - MSSQL Server
 - Swagger/OpenAPI
 
+## Architecture Fixes Applied ✅
+
+### 1. JSON Serialization (camelCase)
+**Issue**: .NET API returned PascalCase JSON (Coverage, PolicyNumber) while React Native expected camelCase (coverage, policyNumber).
+
+**Solution**: Configured camelCase JSON serialization in `backend/DaiichiLifeAPI/Program.cs`:
+```csharp
+builder.Services.AddControllers()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+    });
+```
+
+### 2. Foreign Key Relationships
+**Issue**: Claims table stored claim type as a free-form string instead of using a foreign key to the ClaimTypes table.
+
+**Solution**: 
+- Updated `Claim` model to use `ClaimTypeId` foreign key
+- Added relationship configuration in `ApplicationDbContext`
+- Updated database scripts with proper FK constraints
+- Updated React Native `Claim` entity to match
+
+**Benefits**: Data integrity, validation, consistent claim categorization
+
+### 3. API Contract Consistency
+- All TypeScript interfaces match .NET models exactly
+- camelCase JSON throughout the system
+- Proper relational data loading (Claims include ClaimType)
+
+See [ARCHITECTURE_FIXES.md](ARCHITECTURE_FIXES.md) for complete details.
+
 ## Development Notes
 
 - The mobile app uses Expo for easier development and testing
@@ -181,6 +213,7 @@ Update in `backend/DaiichiLifeAPI/appsettings.json`:
 - Sample data is included for testing purposes
 - CORS is configured to allow all origins in development (update for production)
 - All API requests include JWT authentication support via interceptors
+- **Critical**: API responses use camelCase to match React Native expectations
 
 ## License
 

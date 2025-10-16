@@ -1,8 +1,14 @@
 # Overview
 
-This is a mobile-first insurance management application built with Next.js 15, designed for Daiichi Life Myanmar. The application provides policyholders with a comprehensive digital platform to manage their insurance policies, make payments, file claims, access documents, and engage with various membership benefits. The interface supports bilingual functionality (English and Myanmar) and features a modern, branded design system using Daiichi Life's blue color palette with sakura pink accents.
+This is a comprehensive insurance management system for Daiichi Life Myanmar, now transformed into a **React Native mobile application** with a **.NET Core 8.0 backend API** and **MSSQL database**. The application provides policyholders with a complete digital platform to manage their insurance policies, make payments, file claims, access documents, and engage with various membership benefits.
 
-**Migration Status**: Successfully migrated from Vercel to Replit on October 16, 2025. The app is configured to run on Replit's environment with proper port bindings and cross-origin settings.
+**Transformation Status** (October 16, 2025):
+- ✅ **Original**: Next.js 15 web application
+- ✅ **Transformed to**: React Native mobile app + .NET Core API + MSSQL database
+- ✅ **Architecture**: Clean architecture with domain/data/presentation separation
+- ✅ **Backend**: Repository pattern with Entity Framework Core
+- ✅ **Database**: MSSQL with proper foreign key relationships and referential integrity
+- ✅ **API Contract**: camelCase JSON serialization matching TypeScript interfaces
 
 # User Preferences
 
@@ -10,7 +16,122 @@ Preferred communication style: Simple, everyday language.
 
 # System Architecture
 
-## Frontend Architecture
+## Mobile Application (React Native)
+
+**Framework**: React Native with TypeScript
+- **Architecture Pattern**: Clean Architecture (Domain, Data, Presentation layers)
+- **Navigation**: React Navigation v6 with stack and bottom tab navigators
+- **State Management**: React hooks (useState, useEffect) and Context API
+- **API Communication**: Axios-based API client with base URL configuration
+- **Type Safety**: Full TypeScript implementation with domain entities
+
+**Clean Architecture Layers**:
+1. **Domain Layer** (`/mobile/src/domain`):
+   - Entity definitions (User, Policy, Claim, Payment)
+   - Business rules and validation logic
+   - No dependencies on external frameworks
+
+2. **Data Layer** (`/mobile/src/data`):
+   - API client implementation
+   - Repository pattern for data access
+   - Network requests and response mapping
+
+3. **Presentation Layer** (`/mobile/src/presentation`):
+   - UI screens and components
+   - User interaction handling
+   - View models and presentation logic
+
+**Key Screens**:
+- Dashboard: Policy overview and quick actions
+- Policies: Policy management and details
+- Payments: Payment history with Myanmar mobile payment integration
+- Claims: Claim submission and tracking
+- Profile: User account management
+
+## Backend API (.NET Core 8.0)
+
+**Framework**: ASP.NET Core Web API
+- **Architecture Pattern**: Repository Pattern with clean separation of concerns
+- **Database Access**: Entity Framework Core with MSSQL
+- **API Design**: RESTful endpoints with standard HTTP methods
+- **Serialization**: camelCase JSON (matches React Native TypeScript interfaces)
+- **CORS**: Configured for cross-origin requests from mobile app
+
+**Core Components**:
+1. **Models** (`/backend/DaiichiLifeAPI/Models`):
+   - User, Policy, Claim, Payment, ClaimType entities
+   - Data annotations for validation
+   - Navigation properties for relationships
+
+2. **Repository Pattern** (`/backend/DaiichiLifeAPI/Repositories`):
+   - Generic `IRepository<T>` interface
+   - CRUD operations abstraction
+   - Async/await for all database operations
+
+3. **Controllers** (`/backend/DaiichiLifeAPI/Controllers`):
+   - UsersController, PoliciesController, ClaimsController, PaymentsController
+   - RESTful endpoints with proper HTTP verbs
+   - Error handling and status codes
+
+4. **Data Context** (`/backend/DaiichiLifeAPI/Data`):
+   - ApplicationDbContext with DbSet<T> for all entities
+   - Fluent API configuration for relationships
+   - Seed data for ClaimTypes reference table
+
+## Database (MSSQL)
+
+**Database**: DaiichiLifeDB
+- **Schema Design**: Normalized tables with proper foreign key relationships
+- **Referential Integrity**: FK constraints between Claims↔Policies, Claims↔ClaimTypes, Payments↔Policies
+- **Indexing**: Unique constraints on PolicyNumber, ClaimNumber; indexes on foreign keys and status fields
+- **Data Types**: UNIQUEIDENTIFIER for IDs, DECIMAL(18,2) for monetary values, DATETIME2 for timestamps
+
+**Tables**:
+- **Users**: User account information
+- **Policies**: Insurance policy details
+- **ClaimTypes**: Reference data for claim categories (Medical, Accident, Life, Disability, Critical Illness)
+- **Claims**: Claim submissions with ClaimTypeId foreign key
+- **Payments**: Payment transactions and history
+
+**Scripts** (`/database-scripts`):
+- `01-CreateDatabase.sql`: Database and table creation with constraints
+- `02-SeedClaimTypes.sql`: Reference data for claim types
+- `03-SeedSampleData.sql`: Sample user, policies, claims, and payments for testing
+
+## API Contract & JSON Serialization
+
+**Critical Configuration**: .NET API configured for camelCase JSON serialization to match React Native TypeScript interfaces
+
+**Example Responses**:
+```json
+// Policy
+{
+  "id": "guid",
+  "policyNumber": "POL-2025-001",
+  "type": "Life Insurance",
+  "coverage": 500000000,
+  "premium": 150000,
+  "status": "Active"
+}
+
+// Claim with ClaimType
+{
+  "id": "guid",
+  "claimNumber": "CLM-2025-001",
+  "claimTypeId": 1,
+  "claimType": {
+    "id": 1,
+    "name": "Medical",
+    "description": "Medical expenses claim"
+  },
+  "amount": 5000000,
+  "status": "Approved"
+}
+```
+
+---
+
+## Legacy Next.js Architecture (Reference)
 
 **Framework**: Next.js 15 with App Router (React Server Components)
 - **Rationale**: Leverages the latest Next.js features for optimal performance, built-in server components for reduced client-side JavaScript, and improved SEO capabilities
